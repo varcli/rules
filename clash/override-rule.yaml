@@ -12,132 +12,106 @@ global-client-fingerprint: null
 proxy-groups:
 
   # --- 基础出口 ---
-  - name: 🎛️ 手动选择
+  - name: 🚀 手动选择
     type: select
-    proxies: [🖥️ 自建节点, 🚅 节点优选, ➡️ 全球直连]
+    proxies: [🌳 自建节点]
     include-all: true
-  - name: 🧭 日常代理
+  - name: 🌐 日常代理
     type: select
-    proxies: [🖥️ 自建节点, 🚅 节点优选, 🎛️ 手动选择, 🗺️ 亚洲优选]
+    proxies: [🌳 自建节点, 🚀 手动选择]
     include-all: true
-  - name: ➡️ 全球直连
+  - name: 🎯 全球直连
     type: select
     proxies: [DIRECT]
 
   # --- 节点池 ---
-  - name: 🛜 家庭内网
+  - name: 🏠 家庭内网
     type: select
-    proxies: [➡️ 全球直连]
+    proxies: [🎯 全球直连]
     include-all: true
-    filter: (?i)(?:wireguard|wg|回家|home|路由器|内网|家庭)
-  - name: 🖥️ 自建节点
+    filter: (?i)(wireguard|wg|回家|home|路由器|内网|家庭)
+  - name: 🌳 自建节点
     type: select
     include-all: true
     filter: (?i)^(?!.*(?:wireguard|wg|回家|home|路由器|内网|家庭)).*us-?[a-z](?:[|]|-vless)
-    empty-fallback: REJECT
-  - name: 🗽 美国优选
-    type: url-test
-    include-all: true
-    filter: (?=.*(🇺🇸|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|纽纽|亚特兰大|迈阿密|华盛顿|\bUS(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|United States|USA|America|JFK|EWR|IAD|ATL|ORD|MIA|NYC|LAX|SFO|SEA|DFW|SJC))
-    url: http://cp.cloudflare.com/generate_204
-    interval: 600
-    tolerance: 30
-    lazy: true
-  - name: 🗺️ 亚洲优选
-    type: url-test
-    include-all: true
-    filter: (?i)^(?!.*(?:wireguard|wg|回家|home|路由器|内网|家庭)).*(?:🇯🇵|🇰🇷|🇸🇬|🇭🇰|🇹🇼|日本|东京|東京|大阪|韩国|韓國|首尔|首爾|新加坡|狮城|獅城|香港|台湾|臺灣|台灣|台北|臺北|Japan|Tokyo|Osaka|Korea|Seoul|Singapore|Hong[ _-]?Kong|Taiwan|Taipei|(?<![a-z])(?:JP|KR|SG|HK|TW|NRT|HND|KIX|ICN|SIN|HKG|TPE)(?![a-z]))
-    url: http://cp.cloudflare.com/generate_204
-    interval: 600
-    tolerance: 30
-    lazy: true
-    empty-fallback: REJECT
-  - name: 🚅 节点优选
-    type: url-test
-    include-all: true
-    filter: (?i)^(?!.*(?:us-?[a-z](?:[|]|-vless)|wireguard|wg|回家|home|路由器|内网|家庭)).*
-    url: http://cp.cloudflare.com/generate_204
-    interval: 600
-    tolerance: 30
-    lazy: true
-    empty-fallback: REJECT
-  # AI 优选默认走自建，也可手动切换到订阅中的任意节点
-  - name: 🧠 AI优选
-    type: select
-    proxies: [🖥️ 自建节点, 🎛️ 手动选择]
-    include-all: true
+    empty-fallback: DIRECT
 
   # --- 应用策略 ---
-  - name: ✨ AI服务
+  - name: 🤖 AI服务
     type: select
-    proxies: [🧠 AI优选, 🎛️ 手动选择]
+    proxies: [🌳 自建节点, 🚀 手动选择]
     include-all: true
-  - name: 📦 开发下载
+  - name: 🧰 开发下载
     type: select
-    proxies: [🧭 日常代理, 🎛️ 手动选择, ➡️ 全球直连]
+    proxies: [🌐 日常代理, 🚀 手动选择, 🎯 全球直连]
     include-all: true
   - name: 🐙 GitHub
     type: select
-    proxies: [🎛️ 手动选择, 🧭 日常代理, ➡️ 全球直连]
+    proxies: [🚀 手动选择, 🌳 自建节点, 🌐 日常代理, 🎯 全球直连]
     include-all: true
   - name: 🪟 微软服务
     type: select
-    proxies: [➡️ 全球直连, 🎛️ 手动选择, 🖥️ 自建节点, 🗽 美国优选]
-  - name: 🍏 苹果服务
+    proxies: [🎯 全球直连, 🚀 手动选择, 🌐 日常代理]
+  - name: 🍎 苹果服务
     type: select
-    proxies: [➡️ 全球直连, 🎛️ 手动选择, 🖥️ 自建节点, 🗽 美国优选]
+    proxies: [🎯 全球直连, 🚀 手动选择, 🌐 日常代理]
   - name: ☁️ OneDrive
     type: select
-    proxies: [➡️ 全球直连, 🎛️ 手动选择, 🖥️ 自建节点, 🗽 美国优选]
-  - name: 🔎 谷歌服务
+    proxies: [🎯 全球直连, 🚀 手动选择, 🌐 日常代理]
+  - name: 🔍 谷歌服务
     type: select
-    proxies: [🗽 美国优选, 🧭 日常代理, 🎛️ 手动选择]
+    proxies: [🚀 手动选择, 🌐 日常代理, 🌳 自建节点]
     include-all: true
   - name: 🔔 谷歌FCM
     type: select
-    proxies: [🗽 美国优选, 🧭 日常代理, 🎛️ 手动选择]
+    proxies: [🚀 手动选择, 🌐 日常代理, 🌳 自建节点]
     include-all: true
-  - name: 💰 PayPal
+  - name: 💳 PayPal
     type: select
-    proxies: [🎛️ 手动选择, 🖥️ 自建节点, 🗽 美国优选, ➡️ 全球直连]
-  - name: 🛍️ 国外电商
+    proxies: [🚀 手动选择, 🌳 自建节点, 🎯 全球直连]
+  - name: 🛒 国外电商
     type: select
-    proxies: [🎛️ 手动选择, 🖥️ 自建节点, 🗽 美国优选]
+    proxies: [🚀 手动选择, 🌳 自建节点]
 
   # --- 流媒体、社交与 PT ---
-  - name: 🍿 媒体解锁
+  - name: 📺 流媒体
     type: select
-    proxies: [🗺️ 亚洲优选, 🚅 节点优选, 🗽 美国优选, 🖥️ 自建节点, 🎛️ 手动选择]
-  - name: 🗨️ 聊天社交
+    proxies: [🌐 日常代理, 🚀 手动选择]
+    include-all: true
+  - name: 💬 聊天社交
     type: select
-    proxies: [🗺️ 亚洲优选, 🚅 节点优选, 🗽 美国优选, 🖥️ 自建节点, 🎛️ 手动选择]
+    proxies: [🌐 日常代理, 🚀 手动选择]
+    include-all: true
   - name: 🧲 PT站点
     type: select
-    proxies: [➡️ 全球直连, 🚅 节点优选, 🗽 美国优选, 🖥️ 自建节点, 🎛️ 手动选择]
+    proxies: [🎯 全球直连, 🌐 日常代理, 🚀 手动选择]
 
   # --- GFW 代理 ---
-  - name: 🔓 GFW
+  - name: 💢 GFW
     type: select
-    proxies: [🗺️ 亚洲优选, 🚅 节点优选, 🗽 美国优选, 🖥️ 自建节点, 🎛️ 手动选择]
+    proxies: [🌐 日常代理, 🚀 手动选择]
+    include-all: true
 
   # --- 游戏与测速 ---
-  - name: 🧩 游戏平台
+  - name: 🎮 游戏平台
     type: select
-    proxies: [➡️ 全球直连, 🚅 节点优选, 🗽 美国优选, 🖥️ 自建节点, 🎛️ 手动选择]
-  - name: 🕹️ Steam
+    proxies: [🎯 全球直连, 🌐 日常代理, 🚀 手动选择]
+    include-all: true
+  - name: 🚂 Steam
     type: select
-    proxies: [➡️ 全球直连, 🚅 节点优选, 🗽 美国优选, 🖥️ 自建节点, 🎛️ 手动选择]
-  - name: ⏱️ 测速工具
+    proxies: [🎯 全球直连, 🌐 日常代理, 🚀 手动选择]
+    include-all: true
+  - name: 📊 测速工具
     type: select
-    proxies: [➡️ 全球直连, 🎛️ 手动选择, 🚅 节点优选, 🖥️ 自建节点, 🗽 美国优选]
+    proxies: [🎯 全球直连, 🌐 日常代理, 🚀 手动选择]
 
   # --- 兜底出口 ---
   - name: 🔌 非标端口
     type: select
-    proxies: [📥 漏网之鱼, ➡️ 全球直连, 🎛️ 手动选择]
-  - name: 📥 漏网之鱼
+    proxies: [🐟 漏网之鱼, 🎯 全球直连, 🚀 手动选择]
+  - name: 🐟 漏网之鱼
     type: select
-    proxies: [➡️ 全球直连, 🚅 节点优选, 🎛️ 手动选择, 🖥️ 自建节点, 🗽 美国优选]
+    proxies: [🎯 全球直连, 🌐 日常代理]
 
 # === 规则源 ===
 # 远程规则与 template_online.ini 及 override-rule.js 共用
@@ -232,72 +206,72 @@ rule-providers:
 rules:
 
   # --- 家庭内网与自定义规则 ---
-  - "IP-CIDR,172.30.123.0/24,🛜 家庭内网,no-resolve"
-  - "IP-CIDR,192.168.123.0/24,🛜 家庭内网,no-resolve"
-  - "GEOSITE,private,➡️ 全球直连"
-  - "GEOIP,private,➡️ 全球直连,no-resolve"
-  - "RULE-SET,varcli-custom-direct,➡️ 全球直连"
-  - "RULE-SET,varcli-custom-proxy,🎛️ 手动选择"
+  - "IP-CIDR,172.30.123.0/24,🏠 家庭内网,no-resolve"
+  - "IP-CIDR,192.168.123.0/24,🏠 家庭内网,no-resolve"
+  - "GEOSITE,private,🎯 全球直连"
+  - "GEOIP,private,🎯 全球直连,no-resolve"
+  - "RULE-SET,varcli-custom-direct,🎯 全球直连"
+  - "RULE-SET,varcli-custom-proxy,🚀 手动选择"
 
   # --- 聊天、AI 与流媒体 ---
-  - "GEOSITE,telegram,🗨️ 聊天社交"
-  - "GEOIP,telegram,🗨️ 聊天社交,no-resolve"
-  - "GEOSITE,whatsapp,🗨️ 聊天社交"
-  - "GEOSITE,discord,🗨️ 聊天社交"
-  - "GEOSITE,talkatone,🗨️ 聊天社交"
-  - "GEOSITE,twitter,🗨️ 聊天社交"
-  - "GEOIP,twitter,🗨️ 聊天社交,no-resolve"
-  - "GEOSITE,reddit,🗨️ 聊天社交"
-  - "RULE-SET,varcli-custom-ai,✨ AI服务"
-  - "GEOSITE,youtube,🍿 媒体解锁"
-  - "GEOSITE,netflix,🍿 媒体解锁"
-  - "GEOIP,netflix,🍿 媒体解锁,no-resolve"
-  - "GEOSITE,disney,🍿 媒体解锁"
-  - "GEOSITE,tiktok,🍿 媒体解锁"
-  - "GEOSITE,apple-tvplus,🍿 媒体解锁"
-  - "GEOSITE,hbo,🍿 媒体解锁"
-  - "GEOSITE,primevideo,🍿 媒体解锁"
-  - "GEOSITE,bahamut,🍿 媒体解锁"
-  - "GEOSITE,spotify,🍿 媒体解锁"
+  - "GEOSITE,telegram,💬 聊天社交"
+  - "GEOIP,telegram,💬 聊天社交,no-resolve"
+  - "GEOSITE,whatsapp,💬 聊天社交"
+  - "GEOSITE,discord,💬 聊天社交"
+  - "GEOSITE,talkatone,💬 聊天社交"
+  - "GEOSITE,twitter,💬 聊天社交"
+  - "GEOIP,twitter,💬 聊天社交,no-resolve"
+  - "GEOSITE,reddit,💬 聊天社交"
+  - "RULE-SET,varcli-custom-ai,🤖 AI服务"
+  - "GEOSITE,youtube,📺 流媒体"
+  - "GEOSITE,netflix,📺 流媒体"
+  - "GEOIP,netflix,📺 流媒体,no-resolve"
+  - "GEOSITE,disney,📺 流媒体"
+  - "GEOSITE,tiktok,📺 流媒体"
+  - "GEOSITE,apple-tvplus,📺 流媒体"
+  - "GEOSITE,hbo,📺 流媒体"
+  - "GEOSITE,primevideo,📺 流媒体"
+  - "GEOSITE,bahamut,📺 流媒体"
+  - "GEOSITE,spotify,📺 流媒体"
 
   # --- 开发下载与常用服务 ---
-  - "RULE-SET,varcli-custom-developer,📦 开发下载"
+  - "RULE-SET,varcli-custom-developer,🧰 开发下载"
   - "GEOSITE,github,🐙 GitHub"
-  - "GEOSITE,docker,📦 开发下载"
-  - "GEOSITE,cloudflare,📦 开发下载"
+  - "GEOSITE,docker,🧰 开发下载"
+  - "GEOSITE,cloudflare,🧰 开发下载"
   - "GEOSITE,onedrive,☁️ OneDrive"
   - "GEOSITE,microsoft,🪟 微软服务"
-  - "GEOSITE,apple,🍏 苹果服务"
-  - "GEOSITE,category-dev,📦 开发下载"
+  - "GEOSITE,apple,🍎 苹果服务"
+  - "GEOSITE,category-dev,🧰 开发下载"
   - "GEOSITE,googlefcm,🔔 谷歌FCM"
-  - "RULE-SET,varcli-custom-google,🔎 谷歌服务"
-  - "GEOSITE,google-cn,➡️ 全球直连"
-  - "GEOSITE,google,🔎 谷歌服务"
-  - "RULE-SET,varcli-steam-cdn,➡️ 全球直连"
-  - "GEOSITE,category-social-media-!cn,🗨️ 聊天社交"
+  - "RULE-SET,varcli-custom-google,🔍 谷歌服务"
+  - "GEOSITE,google-cn,🎯 全球直连"
+  - "GEOSITE,google,🔍 谷歌服务"
+  - "RULE-SET,varcli-steam-cdn,🎯 全球直连"
+  - "GEOSITE,category-social-media-!cn,💬 聊天社交"
 
   # --- 国内直连与其他应用 ---
-  - "GEOSITE,category-games@cn,➡️ 全球直连"
-  - "GEOSITE,category-game-platforms-download,➡️ 全球直连"
-  - "GEOSITE,category-public-tracker,➡️ 全球直连"
-  - "RULE-SET,varcli-china-ip,➡️ 全球直连"
-  - "RULE-SET,varcli-china-domain,➡️ 全球直连"
-  - "RULE-SET,varcli-china-company-ip,➡️ 全球直连"
-  - "GEOSITE,category-emby,🍿 媒体解锁"
-  - "GEOSITE,category-entertainment,🍿 媒体解锁"
-  - "GEOSITE,steam,🕹️ Steam"
-  - "GEOSITE,category-games,🧩 游戏平台"
-  - "GEOSITE,paypal,💰 PayPal"
-  - "GEOSITE,category-ecommerce,🛍️ 国外电商"
+  - "GEOSITE,category-games@cn,🎯 全球直连"
+  - "GEOSITE,category-game-platforms-download,🎯 全球直连"
+  - "GEOSITE,category-public-tracker,🎯 全球直连"
+  - "RULE-SET,varcli-china-ip,🎯 全球直连"
+  - "RULE-SET,varcli-china-domain,🎯 全球直连"
+  - "RULE-SET,varcli-china-company-ip,🎯 全球直连"
+  - "GEOSITE,category-emby,📺 流媒体"
+  - "GEOSITE,category-entertainment,📺 流媒体"
+  - "GEOSITE,steam,🚂 Steam"
+  - "GEOSITE,category-games,🎮 游戏平台"
+  - "GEOSITE,paypal,💳 PayPal"
+  - "GEOSITE,category-ecommerce,🛒 国外电商"
 
   # --- 测速与 PT、GFW、直连和最终兜底 ---
-  - "GEOIP,google,🔎 谷歌服务,no-resolve"
-  - "GEOSITE,category-speedtest,⏱️ 测速工具"
+  - "GEOIP,google,🔍 谷歌服务,no-resolve"
+  - "GEOSITE,category-speedtest,📊 测速工具"
   - "GEOSITE,category-pt,🧲 PT站点"
-  - "RULE-SET,varcli-gfw,🔓 GFW"
-  - "GEOSITE,gfw,🔓 GFW"
-  - "RULE-SET,varcli-download,➡️ 全球直连"
-  - "GEOIP,cn,➡️ 全球直连,no-resolve"
-  - "GEOSITE,cn,➡️ 全球直连"
+  - "RULE-SET,varcli-gfw,💢 GFW"
+  - "GEOSITE,gfw,💢 GFW"
+  - "RULE-SET,varcli-download,🎯 全球直连"
+  - "GEOIP,cn,🎯 全球直连,no-resolve"
+  - "GEOSITE,cn,🎯 全球直连"
   - "RULE-SET,varcli-nonstandard-port,🔌 非标端口"
-  - "MATCH,📥 漏网之鱼"
+  - "MATCH,🐟 漏网之鱼"
